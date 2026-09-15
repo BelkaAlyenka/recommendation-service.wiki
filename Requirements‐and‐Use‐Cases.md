@@ -36,39 +36,5 @@
 ---
 
 ## Диаграмма прецедентов (Use Case Diagram)
+<img width="703" height="882" alt="Схема" src="https://github.com/user-attachments/assets/2a63c4dd-9075-43f8-885d-e6eca5fb967e" />
 
-```plantuml
-@startuml
-left to right direction
-skinparam packageStyle rectangle
-skinparam actorStyle awesome
-
-actor "Менеджер" as Manager
-actor "Пользователь (Клиент)" as User
-actor "Внешняя система (АБС/Cron)" as ExtSystem
-
-rectangle "StarBank Recommendation Service" {
-    usecase "POST /rule (Создать динамическое правило)" as UC_CreateRule
-    usecase "GET /rule (Получить все правила)" as UC_GetRules
-    usecase "DELETE /rule/{product_id} (Удалить правило)" as UC_DeleteRule
-    usecase "GET /rule/stats (Просмотр статистики)" as UC_GetStats
-    
-    usecase "GET /recommendation/{user_id} (Получить офферы)" as UC_GetRecs
-    usecase "Получить офферы через Telegram-бота" as UC_GetBotRecs
-    
-    usecase "POST /management/clear-caches (Сброс кэша)" as UC_ClearCache
-    usecase "GET /management/info (Мониторинг версии)" as UC_GetInfo
-}
-
-Manager --> UC_CreateRule
-Manager --> UC_GetRules
-Manager --> UC_DeleteRule
-Manager --> UC_GetStats
-
-User --> UC_GetRecs
-User --> UC_GetBotRecs
-
-ExtSystem --> UC_ClearCache
-ExtSystem --> UC_GetInfo
-@endum
-```
