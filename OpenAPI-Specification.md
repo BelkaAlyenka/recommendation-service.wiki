@@ -1,3 +1,8 @@
+# Спецификация REST API (OpenAPI / Swagger)
+
+Настоящий документ содержит спецификацию всех публичных эндпоинтов микросервиса в формате **OpenAPI 3.0**. Документация описывает структуру запросов, ответов, поддерживаемые методы и коды состояний HTTP.
+
+```yaml
 openapi: 3.0.3
 info:
   title: StarBank Recommendation Service API
@@ -22,7 +27,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/RecommendationResponseDto'
+                \$ref: '#/components/schemas/RecommendationResponseDto'
         '400':
           description: Некорректный формат UUID пользователя
 
@@ -36,7 +41,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/RuleListContainerDto'
+                \$ref: '#/components/schemas/RuleListContainerDto'
     post:
       summary: Создать новое динамическое правило
       operationId: createRule
@@ -45,14 +50,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RuleDto'
+              \$ref: '#/components/schemas/RuleDto'
       responses:
         '200':
           description: Правило успешно создано
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/RuleDto'
+                \$ref: '#/components/schemas/RuleDto'
 
   /rule/stats:
     get:
@@ -64,7 +69,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/RuleStatsResponseDto'
+                \$ref: '#/components/schemas/RuleStatsResponseDto'
 
   /rule/{product_id}:
     delete:
@@ -115,7 +120,7 @@ components:
         recommendations:
           type: array
           items:
-            $ref: '#/components/schemas/RecommendationDto'
+            \$ref: '#/components/schemas/RecommendationDto'
     RecommendationDto:
       type: object
       properties:
@@ -134,7 +139,7 @@ components:
         rules:
           type: array
           items:
-            $ref: '#/components/schemas/RuleDto'
+            \$ref: '#/components/schemas/RuleDto'
     RuleDto:
       type: object
       properties:
@@ -154,7 +159,7 @@ components:
         stats:
           type: array
           items:
-            $ref: '#/components/schemas/RuleStatDto'
+            \$ref: '#/components/schemas/RuleStatDto'
     RuleStatDto:
       type: object
       properties:
@@ -164,3 +169,4 @@ components:
         count:
           type: integer
           example: 42
+```
