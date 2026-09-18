@@ -24,4 +24,4 @@
 *   [UML-диаграммы компонентов и процессов](Architecture-and-Algorithms)
 *   [Спецификация REST API (OpenAPI)](OpenAPI-Specification)
 *   [Инструкция по деплою и переменные окружения](Deployment-Guide)
-*   [Матрица отслеживания требований (Traceability Matrix)](traceability-matrix)
+*   [Матрица отслеживания требований (Traceability Matrix)](Traceability-Matrix)
